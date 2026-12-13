@@ -55,6 +55,22 @@ Examples of what should stay in project-specific repos:
 
 ## Quick Start
 
+### 教師先確認是否需要
+
+閱讀課程、試答離線網頁時，可以自行用一般瀏覽器開啟。若桌面助手已有可用且獲准的瀏覽器工具，單純開頁不必為此安裝本套件。指定使用「AI 工作瀏覽器」、需要獨立工作環境或本套件的自動化流程時，才使用下列步驟。已有共用啟動器的電腦沿用既有規範，請勿另建瀏覽器設定。
+
+個人 Windows 電腦首次採用公開管理器時，在乾淨的專案副本執行下列指令。只安裝工作瀏覽器技能，略過開發用 Codex CLI 和其他生圖技能。
+
+```powershell
+npm ci --omit=dev
+npm run skills:install -- --skill ai-work-browser
+npm run browser:check
+```
+
+檢查不啟動 Chrome、不建立設定或占用。修正列出的缺項後重試。重新開啟 Codex，再請助手依技能開啟課程網站並讀出頁面標題。請用一般瀏覽器直接打開本機 index.html，公開管理器的工作網址只接受 HTTP 或 HTTPS。
+
+### 完整安裝
+
 Install dependencies:
 
 ```powershell
@@ -90,15 +106,11 @@ npm run browser:run -- --workflow chatgpt:image-batch -- --prompt-file <file> --
 
 分身預設不啟用；`enable` 新增一個設定中的分身，完成手動登入並標記 `ready` 後才供對話分配。詳見 [分身設定與占用管理](skills/ai-work-browser/references/clones.md)。Windows 為目前驗證平台，其他平台尚未實機驗收。使用者資料放 repo 外，更新技能不刪登入資料。
 
-Open the shared AI work browser. If your machine has `ai-browser-launch`, use
-that stable launcher:
+### 既有環境
 
-```powershell
-ai-browser-launch https://chatgpt.com/
-ai-browser-launch -Status
-```
+已有共用啟動器時，助手依本機規則取得占用、續約、綁定目標分頁並在完成後釋放。下方的 CBS 舊版指令只供原本採用 CBS 的維護人員參考，課堂設定完成後無須再執行。
 
-Otherwise, use the repo-owned CBS entry point, then confirm the CDP endpoint:
+Legacy CBS commands for manually managed environments only:
 
 ```powershell
 npm run browser:init -- --app chatgpt --browser chrome --port 9232 --yes

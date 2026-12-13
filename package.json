@@ -1,12 +1,13 @@
 {
   "name": "browser-automation-workflow",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Reusable browser automation workflows for AI tools, built around logged-in sessions, prompt orchestration, and reliable UI state handling.",
   "type": "commonjs",
   "engines": { "node": ">=22.13.0" },
   "files": ["lib/", "scripts/", "skills/", "docs/", "templates/", "README.md"],
   "scripts": {
     "check": "node scripts/check.js",
+    "browser:check": "node scripts/browser-check.js",
     "skills:install": "node scripts/install-skills.js",
     "skills:install:force": "node scripts/install-skills.js --force",
     "browser:init": "cbs-browser-init",

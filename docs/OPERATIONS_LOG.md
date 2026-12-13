@@ -1,5 +1,9 @@
 # Operations Log
 
+## 2026-12-13 — 課前檢查
+
+新增公開管理器離線檢查和單一技能安裝說明。原有語法檢查無法判斷使用者是否裝好技能或 Chrome。新增測試涵蓋前置條件通過、缺少相依套件及找不到 Chrome 的情形。
+
 This file records dated changes that future AI assistants and maintainers may need to understand before modifying browser automation workflows.
 
 Do not record secrets, cookies, tokens, full session configs, private browser profile data, sensitive screenshot contents, or account credentials.

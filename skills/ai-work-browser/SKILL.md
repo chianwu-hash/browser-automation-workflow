@@ -13,6 +13,8 @@ description: Open and reuse a persistent AI work browser, preserve site login st
 
 ## 入口
 
+若只要檢查公開版環境，請在安裝來源執行 `npm run browser:check`。它不會啟動瀏覽器，也不證明登入、下載或開站成功。缺技能時可用 `npm run skills:install -- --skill ai-work-browser` 單獨安裝。共用啟動器仍按本機規則檢查。公開管理器的工作網址只接受 HTTP 或 HTTPS，離線 HTML 可請老師在一般瀏覽器開啟。
+
 先讀 [執行程式位置](references/runtime-location.md)，確認本機共用啟動器或安裝來源。
 
 - 本機已有 `ai-browser-launch`：遵守本機占用設定，以 `ai-browser-launch -Acquire -Json` 取得並保存端點、占用與精確分頁。不能只執行手動啟動命令或固定猜 9232。既有固定端點流程按本機規則明確取得。

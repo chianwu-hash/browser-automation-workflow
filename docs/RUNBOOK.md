@@ -1,6 +1,6 @@
 # Project Runbook
 
-Last reviewed: 2026-10-04
+Last reviewed: 2026-12-13
 Owner: project maintainers and authorized AI assistants
 
 ## Scope
@@ -39,6 +39,8 @@ It does not cover product-specific content, final slide composition, account log
 ## Routine procedures
 
 ### Install dependencies
+
+For a clean classroom checkout use `npm ci --omit=dev`, then `npm run skills:install -- --skill ai-work-browser` and `npm run browser:check`. The check is offline and does not instantiate the store or acquire a lease. Restart Codex and verify the requested page separately. Test with `node --test scripts/tests/browser-check.test.js`.
 
 Purpose: prepare local scripts and workflow dependencies.
 
@@ -86,7 +88,7 @@ Escalation:
 
 #### 背景執行與前景授權（2026-10-13）
 
-工作瀏覽器預設不得取得桌面焦點。共用啟動器使用背景 CDP 建頁；未啟動或沒有現存視窗時直接停止，請使用者自行啟動。只有使用者明確要求顯示時才在當次呼叫傳入 `-Foreground`；可攜管理器對應 `--foreground`。`--setup`、登入、重試及環境變數不代表前景授權。
+可攜管理器預設在背景建頁。Windows 可在未啟動時以不啟用視窗的方式開啟 Chrome，其他平台須先有瀏覽器視窗。只有使用者明確要求顯示時才在當次呼叫傳入 `--foreground`。共用啟動器依各機器的設定與規則執行。
 
 本機下游 Node 腳本使用 `node D:/ai-browser/run-background.cjs --lease-id <本次占用> <腳本絕對路徑> <腳本參數>`；worker 登記後才開始操作，入口續約並在 worker 退出後釋放占用。舊腳本若含前景指令會失敗停止，不能以裸 Node 規避。可攜 workflow 的工作階段已內建 Playwright 保護。
 
